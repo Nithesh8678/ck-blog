@@ -1,0 +1,261 @@
+@import url("https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 99.9%; /* FFFEFE */
+    --foreground: 240 1% 16%; /* 282829 */
+    --card: 0 0% 99.9%; /* FFFEFE */
+    --card-foreground: 240 1% 16%; /* 282829 */
+    --popover: 0 0% 99.9%; /* FFFEFE */
+    --popover-foreground: 240 1% 16%; /* 282829 */
+    --primary: 37 96% 59%; /* FBB433 */
+    --primary-foreground: 240 1% 16%; /* 282829 */
+    --secondary: 240 1% 16%; /* 282829 */
+    --secondary-foreground: 0 0% 99.9%; /* FFFEFE */
+    --muted: 240 1% 86%; /* Lighter version of 282829 */
+    --muted-foreground: 240 1% 40%; /* Middle-tone between 282829 and FFFEFE */
+    --accent: 37 96% 59%; /* FBB433 */
+    --accent-foreground: 240 1% 16%; /* 282829 */
+    --destructive: 0 84.2% 60.2%; /* Keep destructive for errors */
+    --destructive-foreground: 0 0% 99.9%; /* FFFEFE */
+    --border: 37 96% 59%; /* FBB433 */
+    --input: 240 1% 86%; /* Lighter version of 282829 */
+    --ring: 37 96% 59%; /* FBB433 */
+    --radius: 0.5rem;
+    --chart-1: 37 96% 59%; /* FBB433 */
+    --chart-2: 37 70% 50%; /* Darker FBB433 */
+    --chart-3: 240 1% 16%; /* 282829 */
+    --chart-4: 240 1% 40%; /* Middle gray */
+    --chart-5: 0 0% 99.9%; /* FFFEFE */
+    --sidebar-background: 240 1% 16%; /* 282829 */
+    --sidebar-foreground: 0 0% 99.9%; /* FFFEFE */
+    --sidebar-primary: 37 96% 59%; /* FBB433 */
+    --sidebar-primary-foreground: 240 1% 16%; /* 282829 */
+    --sidebar-accent: 37 96% 59%; /* FBB433 */
+    --sidebar-accent-foreground: 240 1% 16%; /* 282829 */
+    --sidebar-border: 37 96% 59%; /* FBB433 */
+    --sidebar-ring: 37 96% 59%; /* FBB433 */
+  }
+
+  .dark {
+    --background: 240 1% 16%; /* 282829 */
+    --foreground: 0 0% 99.9%; /* FFFEFE */
+    --card: 240 1% 16%; /* 282829 */
+    --card-foreground: 0 0% 99.9%; /* FFFEFE */
+    --popover: 240 1% 16%; /* 282829 */
+    --popover-foreground: 0 0% 99.9%; /* FFFEFE */
+    --primary: 37 96% 59%; /* FBB433 */
+    --primary-foreground: 240 1% 16%; /* 282829 */
+    --secondary: 0 0% 99.9%; /* FFFEFE */
+    --secondary-foreground: 240 1% 16%; /* 282829 */
+    --muted: 240 1% 30%; /* Darker version of 282829 */
+    --muted-foreground: 0 0% 80%; /* Slightly darker than FFFEFE */
+    --accent: 37 96% 59%; /* FBB433 */
+    --accent-foreground: 240 1% 16%; /* 282829 */
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 99.9%; /* FFFEFE */
+    --border: 37 96% 59%; /* FBB433 */
+    --input: 240 1% 30%; /* Darker version of 282829 */
+    --ring: 37 96% 59%; /* FBB433 */
+    --chart-1: 37 96% 59%; /* FBB433 */
+    --chart-2: 37 70% 50%; /* Darker FBB433 */
+    --chart-3: 240 1% 16%; /* 282829 */
+    --chart-4: 240 1% 30%; /* Darker gray */
+    --chart-5: 0 0% 99.9%; /* FFFEFE */
+    --sidebar-background: 240 1% 16%; /* 282829 */
+    --sidebar-foreground: 0 0% 99.9%; /* FFFEFE */
+    --sidebar-primary: 37 96% 59%; /* FBB433 */
+    --sidebar-primary-foreground: 240 1% 16%; /* 282829 */
+    --sidebar-accent: 37 96% 59%; /* FBB433 */
+    --sidebar-accent-foreground: 240 1% 16%; /* 282829 */
+    --sidebar-border: 37 96% 59%; /* FBB433 */
+    --sidebar-ring: 37 96% 59%; /* FBB433 */
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+body {
+  font-family: "Nunito", serif;
+}
+
+/* Ensure sidebar logo has no outline or border */
+[data-sidebar="header"] img {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Custom scrollbar styles */
+.scrollbar-thin {
+  scrollbar-width: thin;
+}
+
+.scrollbar-track-transparent {
+  scrollbar-color: transparent transparent;
+}
+
+.scrollbar-thumb-brand-amber\/30::-webkit-scrollbar {
+  width: 6px;
+}
+
+.scrollbar-thumb-brand-amber\/30::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.scrollbar-thumb-brand-amber\/30::-webkit-scrollbar-thumb {
+  background: rgba(251, 180, 51, 0.3);
+  border-radius: 3px;
+}
+
+.hover\:scrollbar-thumb-brand-amber\/50:hover::-webkit-scrollbar-thumb {
+  background: rgba(251, 180, 51, 0.5);
+}
+
+/* Enhanced glow effects */
+@keyframes glow-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(251, 180, 51, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(251, 180, 51, 0.8),
+      0 0 30px rgba(251, 180, 51, 0.6);
+  }
+}
+
+.animate-glow-pulse {
+  animation: glow-pulse 2s ease-in-out infinite;
+}
+
+/* Topbar specific styles */
+.topbar-glass {
+  background: rgba(40, 40, 41, 0.95);
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(251, 180, 51, 0.2);
+}
+
+/* Dropdown menu enhancements */
+[data-radix-popper-content-wrapper] {
+  z-index: 50 !important;
+}
+
+/* Custom focus styles for search input */
+.search-input:focus {
+  box-shadow: 0 0 0 2px rgba(251, 180, 51, 0.3),
+    0 4px 12px rgba(251, 180, 51, 0.2);
+}
+
+/* Mobile navigation improvements */
+@media (max-width: 768px) {
+  .topbar-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  /* Ensure mobile search overlay doesn't interfere with scrolling */
+  .mobile-search-overlay {
+    position: fixed;
+    top: 4rem;
+    left: 0;
+    right: 0;
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(251, 180, 51, 0.3);
+  }
+
+  /* Better mobile dropdown positioning */
+  [data-radix-popper-content-wrapper] {
+    margin-right: 1rem !important;
+  }
+
+  /* Mobile avatar adjustments */
+  .mobile-avatar {
+    width: 2rem;
+    height: 2rem;
+  }
+
+  /* Mobile button improvements */
+  .mobile-nav-button {
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+  }
+}
+
+/* Blog card enhancements */
+.blog-card-glow {
+  position: relative;
+}
+
+.blog-card-glow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(
+    45deg,
+    rgba(251, 180, 51, 0.3),
+    transparent,
+    rgba(251, 180, 51, 0.3)
+  );
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: subtract;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.blog-card-glow:hover::before {
+  opacity: 1;
+}
+
+/* Enhanced text gradient */
+.text-gradient-gold {
+  background: linear-gradient(135deg, #fbb433, #f59e0b, #fbb433);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-size: 200% 200%;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Custom line clamp utilities */
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
