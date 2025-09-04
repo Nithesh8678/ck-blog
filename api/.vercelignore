@@ -1,8 +1,10 @@
-node_modules
+node_modules/
 .env
 *.log
 .DS_Store
-.vscode
-.git
+.vscode/
+.git/
 *.md
 package-lock.json
+README.md
+.gitignore
